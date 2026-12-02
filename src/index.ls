@@ -106,6 +106,10 @@ mod = ({context}) ->
       d.radius = if @has.radius => (num(d.radius) >? 0) or 0 else 1
       d.key = if @has.color and d.color? => "#{d.color}" else ''
     @groups = if !@has.color => [] else Array.from(new Set(@valid.map -> it.key))
+    # 配色依資料順序 ( 第一次出現的順序 ) 先分好, 圖例 ( 排過序 ) 才不會先拿色: 不然換 palette 時 tint.set 會 reset,
+    # 顏色就跟著畫了幾次而變, 只畫一次的分享頁與重畫多次的編輯器不一樣
+    if @cfg.palette => @tint.set @cfg.palette
+    @groups.map (k) ~> @tint.get k
     @groups.sort (a, b) -> a.localeCompare b, undefined, {numeric: true}
     @legend.data @groups.map -> {key: it, text: it}
     @xext = extent @valid.map -> it.xpos
