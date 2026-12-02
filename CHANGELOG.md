@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.5
+
+ - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
+
+
 ## v0.0.4
 
  - rework the chart: bubbles are placed along the x axis by `xpos`, sized by `radius`, colored by `color`
